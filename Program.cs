@@ -1,23 +1,29 @@
-using System.Linq;
 using MySqlConnector;
+using Personapi;
 
-var connectionString = "Server=localhost;Port=3306;Database=my;User=root;";
-using var connection = new MySqlConnection(connectionString);
-connection.Open();
+var builder = WebApplication.CreateBuilder(args);
+var connectionString = builder.Configuration.GetConnectionString("Default")
+    ?? throw new InvalidOperationException("Connection string 'Default' não configurada.");
+var app = builder.Build();
 
-var db = new TableMethods(connection);
 
-var novaPessoa = db.CreatePerson(
-    name: "Ana",
-    age: 26,
-    gender: "female",
-    injuries: null,
-    difficulty: "intermediate",
-    focus: 325
-);
-var pessoas = db.List();
 
-class TableMethods
+app.UseStaticFiles(); 
+
+app.UseStaticFiles(new StaticFileOptions
+{
+    FileProvider = new Microsoft.Extensions.FileProviders.PhysicalFileProvider(
+        Path.Combine(builder.Environment.ContentRootPath, "assets")),
+    RequestPath = "/assets"
+});
+
+app.MapPersonEndpoints(connectionString);
+
+
+
+app.Run();
+
+public class TableMethods
 {
     private readonly MySqlConnection _connection;
 
@@ -49,7 +55,7 @@ class TableMethods
         {
             int age = !reader.IsDBNull(1) ? reader.GetInt32(1) : reader.GetInt32(0);
             string? injuries = reader.IsDBNull(2) ? null : reader.GetString(2);
-            int focus = reader.IsDBNull(3) ? 0 : reader.GetInt32(3);
+            string focus = reader.IsDBNull(3) ? "" : reader.GetString(3);
 
             double score;
             if (age < 18)
@@ -59,18 +65,17 @@ class TableMethods
             else
                 score = 2.0;
 
-            int focusCount = focus.ToString()
-                .Where(char.IsDigit)
-                .Select(c => c - '0')
-                .Count(d => d is >= 1 and <= 5);
+        
 
-            if (focusCount is 2 or 3)
+            if (focus.Equals("Both", StringComparison.OrdinalIgnoreCase) || focus.Equals("Cardio", StringComparison.OrdinalIgnoreCase))
                 score += 1.0;
-            else if (focusCount >= 4)
+            else if (focus.Equals("Upper Body", StringComparison.OrdinalIgnoreCase) || focus.Equals("Lower Body", StringComparison.OrdinalIgnoreCase) || focus.Equals("Arms", StringComparison.OrdinalIgnoreCase))
                 score += 0.5;
 
-            if (!string.IsNullOrWhiteSpace(injuries))
+            if (injuries is not null && injuries.Equals("Yes", StringComparison.OrdinalIgnoreCase))
                 score -= 1.0;
+            else if (injuries is not null && injuries.Equals("None", StringComparison.OrdinalIgnoreCase))
+                score += 1.0;
 
             finalLevel = (int)Math.Round(Math.Clamp(score, 0.0, 5.0), MidpointRounding.AwayFromZero);
         }
@@ -84,7 +89,7 @@ class TableMethods
         string gender,
         string? injuries,
         string difficulty,
-        int focus)
+        string focus)
     {
         var p = new Person
         {
@@ -180,7 +185,7 @@ class TableMethods
     }
 }
 
-class Person
+ public class Person
 {
     public int Key { get; set; }
     public string Name { get; set; } = string.Empty;
@@ -188,7 +193,7 @@ class Person
     public int Level { get; set; }
 }
 
-class UserProfile
+ public class UserProfile
 {
     public int Id { get; set; }
     public int PersonKey { get; set; }
@@ -196,6 +201,7 @@ class UserProfile
     public string Gender { get; set; } = string.Empty;
     public string? Injuries { get; set; }
     public string Difficulty { get; set; } = string.Empty;
-    public int Focus { get; set; }
+    public string Focus { get; set; } = string.Empty;
     public int Level { get; set; }
 }
+

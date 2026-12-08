@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tigergym - Profile</title>
+  <link rel="stylesheet" href="wwwroot.css">
+</head>
+<body>
+  <header class="topbar">
+    <a href="index.html" class="brand">
+      <img src="/assets/tiger.png" alt="Tigergym Logo" class="logo">
+      <span class="brand-name">TIGERGYM</span>
+    </a>
+
+    <nav class="nav-links" aria-label="Primary">
+      <a href="index.html#about" class="nav-item">ABOUT US</a>
+      <a href="index.html#contact" class="nav-item">CONTACT</a>
+      <a href="index.html#social" class="nav-item">SOCIAL MEDIA</a>
+    </nav>
+  </header>
+
+  <div class="auth-wrapper">
+
+    <div id="resultsBox" class="results" style="display: none;">
+  <span class="brand-name">Results</span>
+  <span class="login">Your profile has been successfully created!</span>
+  <span class="brand-name">Your Level is <span id="levelValue"></span></span>
+</div>
+
+    <span class="brand-name">Login</span>
+    <span class="login">Put your information below</span>
+
+    <form id="profileForm" class="profile-form">
+      <div class="form-group">
+        <label for="name">Name</label>
+        <input type="text" id="name" name="name" placeholder="John Doe" required>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="gender">Gender</label>
+          <select id="gender" name="gender" required>
+            <option value="" disabled selected>Select</option>
+            <option value="Male">Male</option>
+            <option value="Female">Female</option>
+            <option value="Other">Other</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="age">Age</label>
+          <input type="number" id="age" name="age" min="10" max="120" step="1" placeholder="25" required>
+        </div>
+
+        <div class="form-group">
+          <label for="difficulty">Difficulty</label>
+          <select id="difficulty" name="difficulty" required>
+            <option value="" disabled selected>Select</option>
+            <option value="Beginner">Beginner</option>
+            <option value="Intermediate">Intermediate</option>
+            <option value="Advanced">Advanced</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="focus">Focus</label>
+          <select id="focus" name="focus" required>
+            <option value="" disabled selected>Select</option>
+            <option value="Upper Body">Upper Body</option>
+            <option value="Lower Body">Lower Body</option>
+            <option value="Both">Both</option>
+            <option value="Cardio">Cardio</option>
+            <option value="Arms">Arms</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="injuries">Injuries</label>
+          <select type="text" id="injuries" name="injuries" placeholder="None">
+            <option value="" disabled selected>Select</option>
+            <option value="None">None</option>
+            <option value="Yes">Yes</option>
+          </select>
+        </div>
+      </div>
+
+      <button type="submit" class="btn-submit">SAVE & CONTINUE</button>
+      <p id="formStatus" class="form-status" aria-live="polite"></p>
+    </form>
+  </div>
+
+ <script src="login.js"></script>
+</body>
+</html>

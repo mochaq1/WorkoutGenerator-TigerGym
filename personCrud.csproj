@@ -7,9 +7,6 @@
   </PropertyGroup>
 
   <ItemGroup>
-  <Content Include="wwwroot\**">
-    <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-  </Content>
     <PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="10.0.14" />
     <PackageReference Include="MySqlConnector" Version="3.0.0" />
   </ItemGroup>

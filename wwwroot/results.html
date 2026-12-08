@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tigergym - Profile</title>
+  <link rel="stylesheet" href="wwwroot.css">
+</head>
+<body>
+
+     <header class="topbar">
+    <a href="index.html" class="brand">
+      <img src="/assets/tiger.png" alt="Tigergym Logo" class="logo">
+      <span class="brand-name">TIGERGYM</span>
+    </a>
+
+    <nav class="nav-links" aria-label="Primary">
+      <a href="#about" class="nav-item">ABOUT US</a>
+      <a href="#contact" class="nav-item">CONTACT</a>
+      <a href="#social" class="nav-item">SOCIAL MEDIA</a>
+    </nav>
+  </header>
+
+  <div class="results">
+    <span class="login">Your profile has been successfully created!</span>
+    <span class="brand-name">Your Level is <span id="levelValue"></span></span>
+
+    <button type="submit" class="btn-submit" >CREATE YOUR TRAINING PLAN</button>
+
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const level = params.get("level");
+    document.getElementById("levelValue").textContent = level ?? "-";
+  </script>
+</body>
+</html>
